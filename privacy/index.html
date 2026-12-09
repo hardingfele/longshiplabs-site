@@ -22,7 +22,7 @@
 <body>
 <main>
 <h1>Njord Weather Privacy Policy</h1>
-<p class="date">Effective December 8, 2026</p>
+<p class="date">Effective December 9, 2026</p>
 
 <p>Njord Weather (including Njord Free, and the Gratis, Sylv and Piloten tiers) is made by
 Longship Labs LLC, a Minnesota company ("we", "us"). This policy explains what the app does with
@@ -38,8 +38,10 @@ your own street is looked up there. Requests through our relay are rounded to ab
 <h2>What stays on your phone</h2>
 <p>Your saved places, your home place, your last "My location", your settings, recently downloaded
 weather and the app's own error log are stored only on your device. We don't have a server that
-receives them. If Android backup is turned on for your phone, Android may include this app data in
-your Google backup; that is controlled by your phone's backup settings, not by us.</p>
+receives them. If Android backup is turned on for your phone, Android may include your saved places,
+settings and widget setups in your Google backup, so they can come back on a new phone; that is
+controlled by your phone's backup settings, not by us. Nothing leaves your phone for us unless you
+send us a problem report or an idea yourself (see below).</p>
 
 <h2>Location</h2>
 <p>Location is optional. You can deny it and choose places by searching instead, and you can change
@@ -53,16 +55,18 @@ it to show the weather where you are when you tap My location.</li>
 <li><strong>When the app is closed (optional).</strong> If you turn on a feature that follows
 My location and choose <strong>"Allow all the time"</strong>, the app also uses your approximate location
 in the background, only to: keep a home-screen widget set to My location up to date, check for weather
-alerts at your location, and write a scheduled daily forecast notification for My location. If you
+alerts and aurora alerts at your location, and write a scheduled daily forecast notification for My
+location. If you
 don't allow this, those features use the last place the app found or a place you choose.</li>
 <li><strong>Where it goes.</strong> Your location is not stored by us. To get the weather, the app sends
 the coordinates of your approximate location (or of the place you picked) to the services below.
 Requests that go through our relay are rounded to 2 decimal places (about 1 km) before they leave
 your phone. Requests sent straight to a service use the coordinates as the app has them, which for
 My location is your approximate location.</li>
-<li><strong>Network location.</strong> If you tap "Use my location" and the phone can't provide a
-location (for example, permission is denied), the app may ask BigDataCloud to estimate your town
-from your internet (IP) address instead.</li>
+<li><strong>No guessing from your internet address in the app.</strong> If the phone can't provide a
+location, the app says so and keeps showing the last place. (Only the web version of Njord, used in
+a browser, may ask BigDataCloud to estimate your town from your internet (IP) address when the browser
+can't provide a location.)</li>
 </ul>
 
 <h2>Services the app contacts</h2>
@@ -78,9 +82,9 @@ Each service handles that under its own privacy policy. All connections use encr
 <tr><td>NOAA radar map service (opengeo.ncep.noaa.gov)</td><td>US radar</td><td>The map area being viewed</td></tr>
 <tr><td>NOAA Space Weather Prediction Center</td><td>Aurora forecast and solar wind</td><td>No place information</td></tr>
 <tr><td>NOAA Tides and Currents (CO-OPS)</td><td>Tide predictions</td><td>The nearest tide station (chosen on your phone)</td></tr>
-<tr><td>U.S. EPA (Envirofacts)</td><td>UV index forecast (US)</td><td>ZIP code, or city and state</td></tr>
+<tr><td>U.S. EPA (Envirofacts)</td><td>UV index forecast (US)</td><td>The name and state of the nearest town</td></tr>
 <tr><td>Environment and Climate Change Canada (GeoMet)</td><td>Radar for places in Canada</td><td>The map area being viewed</td></tr>
-<tr><td>BigDataCloud</td><td>Turning coordinates into a town name; estimating your town from your IP address if device location isn't available</td><td>Place coordinates (or only your IP address)</td></tr>
+<tr><td>BigDataCloud</td><td>Turning coordinates into a town name (the web version in a browser may also estimate your town from your IP address)</td><td>Place coordinates (or, in the web version, only your IP address)</td></tr>
 <tr><td>Amazon Web Services (Terrain Tiles)</td><td>Mountains and terrain in the weather scene</td><td>Map tile area around the place</td></tr>
 <tr><td>OpenFreeMap</td><td>Base map under radar, air quality and wind maps</td><td>Map tile area being viewed</td></tr>
 <tr><td>Nager.Date</td><td>Public holidays shown in the app</td><td>Country code</td></tr>
@@ -119,6 +123,17 @@ and the US place list in Njord Free are built into the app, so looking them up d
 These are prepared by the app itself on your phone; we don't run a notification server and don't receive
 a device token.</p>
 
+<h2>Problem reports and feature ideas</h2>
+<p>In Settings, "Report a problem" and "Suggest a feature" open an email in your own mail app,
+addressed to us. Nothing is sent unless you send that email yourself, and you can read and change
+everything in it first. A problem report includes what you write and details that help us find the
+cause: the app's version and tier, your phone's make, model and Android version, which weather services
+answered and when, any notice on screen, and the app's recent error messages. It includes the place
+you're looking at only if you tick that box, and then rounded to about 10 km. A feature idea includes
+what you write and only the app's version, tier and your phone model. We receive the email with your
+email address, like any email; we use it only to look into the problem or idea and reply to you, and we
+keep it only as long as we need to for that. You can ask us to delete it at any time.</p>
+
 <h2>Purchases</h2>
 <p>Paid tiers (Sylv and Piloten) are sold through Google Play. We never see your card or payment
 details; Google Play tells the app only whether a purchase was made. Google handles payment
@@ -142,8 +157,9 @@ collect personal information from anyone.</p>
 be turned off at any time without turning off the rest of the app.</li>
 <li>Turn notifications off in Android settings.</li>
 <li>Delete everything the app has stored by clearing its data in Android settings or uninstalling it.
-Because we don't keep personal information about you on our side, there's nothing else to delete, but
-you're welcome to email us with any question or request.</li>
+Apart from any problem report or idea you've emailed us (which we delete on request), we don't keep
+personal information about you on our side, so there's nothing else to delete; you're welcome to email
+us with any question or request.</li>
 </ul>
 
 <h2>Changes</h2>
