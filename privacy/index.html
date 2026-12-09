@@ -22,7 +22,7 @@
 <body>
 <main>
 <h1>Njord Weather Privacy Policy</h1>
-<p class="date">Effective December 4, 2026</p>
+<p class="date">Effective December 8, 2026</p>
 
 <p>Njord Weather (including Njord Free, and the Gratis, Sylv and Piloten tiers) is made by
 Longship Labs LLC, a Minnesota company ("we", "us"). This policy explains what the app does with
@@ -80,7 +80,6 @@ Each service handles that under its own privacy policy. All connections use encr
 <tr><td>NOAA Tides and Currents (CO-OPS)</td><td>Tide predictions</td><td>The nearest tide station (chosen on your phone)</td></tr>
 <tr><td>U.S. EPA (Envirofacts)</td><td>UV index forecast (US)</td><td>ZIP code, or city and state</td></tr>
 <tr><td>Environment and Climate Change Canada (GeoMet)</td><td>Radar for places in Canada</td><td>The map area being viewed</td></tr>
-<tr><td>Open-Meteo (Njord, not Njord Free)</td><td>Forecasts (alongside NOAA and MET Norway), place search, elevation, climate and satellite data, the sun &amp; moon widget</td><td>Place coordinates, or the search text you type</td></tr>
 <tr><td>BigDataCloud</td><td>Turning coordinates into a town name; estimating your town from your IP address if device location isn't available</td><td>Place coordinates (or only your IP address)</td></tr>
 <tr><td>Amazon Web Services (Terrain Tiles)</td><td>Mountains and terrain in the weather scene</td><td>Map tile area around the place</td></tr>
 <tr><td>OpenFreeMap</td><td>Base map under radar, air quality and wind maps</td><td>Map tile area being viewed</td></tr>
@@ -96,15 +95,18 @@ The relay receives your IP address (as Cloudflare does for any request) and the 
 passes the request on. The service only sees the relay, not your phone or IP address.</p>
 <table>
 <tr><th>Service</th><th>What it's used for</th><th>What it receives (from the relay)</th></tr>
-<tr><td>MET Norway</td><td>Forecasts in the Nordic and Baltic countries</td><td>Coordinates rounded to about 1 km</td></tr>
+<tr><td>MET Norway</td><td>Forecasts outside the US (and days 8–10 in the US), the sun &amp; moon widget, and cloud cover for aurora alerts</td><td>Coordinates rounded to about 1 km</td></tr>
+<tr><td>Environment and Climate Change Canada (GeoMet)</td><td>Weather alerts for places in Canada, including background alert checks</td><td>Coordinates rounded to about 1 km</td></tr>
+<tr><td>ECMWF open data (European Centre for Medium-Range Weather Forecasts)</td><td>Chance of rain or snow outside the US and the Nordic countries (prepared ahead of time and stored on GitHub)</td><td>No place information (the relay picks your grid square itself)</td></tr>
+<tr><td>NASA POWER</td><td>Climate averages that set the ground type in the weather scene</td><td>Coordinates rounded to a 0.5° grid (about 50 km)</td></tr>
 <tr><td>U.S. EPA AirNow</td><td>Measured air quality and AQI forecast (US)</td><td>Coordinates rounded to about 1 km</td></tr>
 <tr><td>Copernicus Atmosphere Monitoring Service data</td><td>Air quality and pollen estimates and maps (prepared ahead of time and stored on GitHub)</td><td>No place information (the relay picks your grid square itself)</td></tr>
-<tr><td>NOAA Aviation Weather Center (aviationweather.gov) — Piloten</td><td>METARs, TAFs, pilot reports, AIRMETs and SIGMETs</td><td>A large area (about 2° × 2°) around the place, or airport codes</td></tr>
+<tr><td>NOAA Aviation Weather Center (aviationweather.gov)</td><td>Airport reports (METARs) for the sky in the weather scene outside the US; in Piloten also TAFs, pilot reports, AIRMETs and SIGMETs</td><td>A large area (about 2° × 2°) around the place, or airport codes</td></tr>
 <tr><td>OpenStreetMap (Overpass and OpenStreetMap API) — Piloten</td><td>Taxiways and aprons at an airport</td><td>The airport's location</td></tr>
 <tr><td>GitHub</td><td>Wind and forecast-radar maps (NOAA models) and service notices</td><td>No place information</td></tr>
 </table>
 <p class="note">What the relay keeps: the relay itself does not write logs of requests, IP addresses or
-coordinates. To avoid asking the same question over and over, it temporarily saves weather <em>answers</em> in
+coordinates, and Cloudflare's stored request logs (Workers Logs) are turned off for it. To avoid asking the same question over and over, it temporarily saves weather <em>answers</em> in
 Cloudflare's cache, labelled by the rounded area rather than by who asked: for example about 6 hours for a
 MET Norway forecast, 20 minutes for AirNow, minutes for aviation weather, and up to a week for airport maps.
 Cloudflare processes the requests it carries under its own
