@@ -22,9 +22,9 @@
 <body>
 <main>
 <h1>Njord Weather Privacy Policy</h1>
-<p class="date">Effective December 9, 2026</p>
+<p class="date">Effective December 16, 2026</p>
 
-<p>Njord Weather (including Njord Free, and the Gratis, Sylv and Piloten tiers) is made by
+<p>Njord Weather (with its Gratis, Sylv and Piloten tiers) is made by
 Longship Labs LLC, a Minnesota company ("we", "us"). This policy explains what the app does with
 your information.</p>
 <p>The short version: there are no accounts, no ads, and no analytics or tracking tools in the app.
@@ -37,9 +37,9 @@ your own street is looked up there. Requests through our relay are rounded to ab
 
 <h2>What stays on your phone</h2>
 <p>Your saved places, your home place, your last "My location", your settings, recently downloaded
-weather and the app's own error log are stored only on your device. We don't have a server that
+weather, the app's own error log, and the date your free Sylv trial started are stored only on your device. We don't have a server that
 receives them. If Android backup is turned on for your phone, Android may include your saved places,
-settings and widget setups in your Google backup, so they can come back on a new phone; that is
+settings, widget setups, trial start date and current tier in your Google backup, so they can come back on a new phone; that is
 controlled by your phone's backup settings, not by us. Nothing leaves your phone for us unless you
 send us a problem report or an idea yourself (see below).</p>
 
@@ -99,22 +99,26 @@ passes the request on. The service only sees the relay, not your phone or IP add
 <tr><th>Service</th><th>What it's used for</th><th>What it receives (from the relay)</th></tr>
 <tr><td>MET Norway</td><td>Forecasts outside the US (and days 8–10 in the US), the sun &amp; moon widget, and cloud cover for aurora alerts</td><td>Coordinates rounded to about 1 km</td></tr>
 <tr><td>Environment and Climate Change Canada (GeoMet)</td><td>Weather alerts for places in Canada, including background alert checks</td><td>Coordinates rounded to about 1 km</td></tr>
-<tr><td>ECMWF open data (European Centre for Medium-Range Weather Forecasts)</td><td>Chance of rain or snow outside the US and the Nordic countries (prepared ahead of time and stored on GitHub)</td><td>No place information (the relay picks your grid square itself)</td></tr>
+<tr><td>ECMWF open data (European Centre for Medium-Range Weather Forecasts)</td><td>Chance of rain or snow outside the US and the Nordic countries (prepared ahead of time and stored on Cloudflare)</td><td>No place information (the relay picks your grid square itself)</td></tr>
 <tr><td>NASA POWER</td><td>Climate averages that set the ground type in the weather scene</td><td>Coordinates rounded to a 0.5° grid (about 50 km)</td></tr>
 <tr><td>U.S. EPA AirNow</td><td>Measured air quality and AQI forecast (US)</td><td>Coordinates rounded to about 1 km</td></tr>
-<tr><td>Copernicus Atmosphere Monitoring Service data</td><td>Air quality and pollen estimates and maps (prepared ahead of time and stored on GitHub)</td><td>No place information (the relay picks your grid square itself)</td></tr>
+<tr><td>Copernicus Atmosphere Monitoring Service data</td><td>Air quality and pollen estimates and maps (prepared ahead of time and stored on Cloudflare)</td><td>No place information (the relay picks your grid square itself)</td></tr>
 <tr><td>NOAA Aviation Weather Center (aviationweather.gov)</td><td>Airport reports (METARs) for the sky in the weather scene outside the US; in Piloten also TAFs, pilot reports, AIRMETs and SIGMETs</td><td>A large area (about 2° × 2°) around the place, or airport codes</td></tr>
 <tr><td>OpenStreetMap (Overpass and OpenStreetMap API) — Piloten</td><td>Taxiways and aprons at an airport</td><td>The airport's location</td></tr>
-<tr><td>GitHub</td><td>Wind and forecast-radar maps (NOAA models) and service notices</td><td>No place information</td></tr>
+<tr><td>NOAA weather models and GOES satellite</td><td>Wind and forecast-radar maps, and cloud cover seen from space (prepared ahead of time and stored on Cloudflare)</td><td>No place information (the relay picks your grid square itself)</td></tr>
+<tr><td>NOAA Space Weather Prediction Center</td><td>Solar wind for the aurora forecast and aurora alerts</td><td>No place information</td></tr>
+<tr><td>GitHub</td><td>Service notices, and a backup copy of the prepared weather files above if Cloudflare's copy can't be read</td><td>No place information</td></tr>
 </table>
 <p class="note">What the relay keeps: the relay itself does not write logs of requests, IP addresses or
 coordinates, and Cloudflare's stored request logs (Workers Logs) are turned off for it. To avoid asking the same question over and over, it temporarily saves weather <em>answers</em> in
 Cloudflare's cache, labelled by the rounded area rather than by who asked: for example about 6 hours for a
-MET Norway forecast, 20 minutes for AirNow, minutes for aviation weather, and up to a week for airport maps.
+MET Norway forecast, 20 minutes for AirNow, and minutes for aviation weather. Airport taxiway maps from OpenStreetMap are kept longer in our own
+Cloudflare storage, so they still work when OpenStreetMap is busy; they are labelled by the airport's location,
+with nothing about who opened them.
 Cloudflare processes the requests it carries under its own
 <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>.</p>
 <p class="note">Airport lists, runways and airport details (from the FAA and OurAirports), tide stations
-and the US place list in Njord Free are built into the app, so looking them up doesn't contact anyone.</p>
+and the US place list are built into the app, so looking them up doesn't contact anyone.</p>
 
 <h2>Notifications</h2>
 <p>If you allow notifications, the app shows weather alerts and, if you set them up, daily forecasts.
@@ -134,8 +138,13 @@ keep it only as long as we need to for that. You can ask us to delete it at any 
 
 <h2>Purchases</h2>
 <p>Paid tiers (Sylv and Piloten) are sold through Google Play. We never see your card or payment
-details; Google Play tells the app only whether a purchase was made. Google handles payment
+details; Google Play tells the app only what is for sale to you, its price, and which Njord purchases
+your Google account has. The app checks this on your phone and doesn't send it to us. In our Google Play
+account we can see orders and refunds the way Google shows them to every developer. Google handles payment
 information under its own privacy policy.</p>
+<p>The Piloten free trial is run by Google Play: Google decides whether your account can still have it,
+and it becomes a paid yearly subscription unless you cancel before it ends. The free Sylv trial for new
+installs is run by the app on your phone and never turns into a payment.</p>
 
 <h2>What we don't do</h2>
 <ul>
