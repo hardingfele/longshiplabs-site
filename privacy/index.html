@@ -9,66 +9,186 @@
   main { max-width: 720px; margin: 0 auto; padding: 40px 22px 60px; }
   h1 { font: 400 32px/1.2 Georgia, serif; margin: 0 0 4px; }
   h2 { font-size: 19px; margin: 32px 0 8px; color: #fff; }
+  h3 { font-size: 16px; margin: 22px 0 6px; color: #fff; }
   .date { color: rgba(200,214,236,.7); margin: 0 0 28px; }
   a { color: #8fd8f0; }
   table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
   th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(160,190,235,.18); vertical-align: top; }
   th { color: rgba(200,214,236,.8); font-weight: 600; }
+  @media (max-width: 600px) { table { table-layout: fixed; font-size: 14px; } th, td { padding: 8px 6px; overflow-wrap: anywhere; } }
+  .note { color: rgba(200,214,236,.75); font-size: 14.5px; }
   footer { margin-top: 48px; color: rgba(200,214,236,.6); font-size: 14px; }
 </style>
 </head>
 <body>
 <main>
 <h1>Njord Weather Privacy Policy</h1>
-<p class="date">Effective November 26, 2026</p>
+<p class="date">Effective December 22, 2026</p>
 
-<p>Njord Weather (the full app and Njord Free) is made by Longship Labs LLC, a Minnesota company
-("we", "us"). This policy explains what the app does with your information. The short version:
-we don't have accounts, we don't show ads, we don't use analytics or tracking, and we don't
-collect or sell your personal information. The app asks weather services for the forecast at a
-place, and that's it.</p>
+<p>Njord Weather (with its Gratis, Sylv and Piloten tiers) is made by
+Longship Labs LLC, a Minnesota company ("we", "us"). This policy explains what the app does with
+your information.</p>
+<p>The short version: there are no accounts, no ads, and no analytics or tracking tools in the app.
+We don't sell your information or share it for advertising. To show the weather, the app sends the
+location you're looking at to the weather and map services listed below, and some of those requests
+pass through a small relay server we run. We don't keep a record of who asked for what.</p>
+<p>Your current location reaches the app already blurred by Android to an area of about 3 square kilometers
+(about 1.2 square miles). Places you save
+or pick on the map are sent to the weather services exactly as you set them, so a place pinned on
+your own street is looked up there. Requests through our relay are rounded to about 1 km.</p>
 
 <h2>What stays on your phone</h2>
-<p>Your saved places, your home place, your settings and recently downloaded weather are stored
-only on your device. We don't have a server that receives them. If Android backup is turned on for
-your phone, Android may include this app data in your Google backup; that is controlled by your
-phone's backup settings, not by us.</p>
+<p>Your saved places, your home place, your last "My location", your settings, recently downloaded
+weather, the app's own error log, and the date your free Sylv trial started are stored only on your device. We don't have a server that
+stores them. To get the weather for a place, the app does send that place's coordinates to the services below. If Android backup is turned on for your phone, Android may include your saved places,
+settings, widget setups, trial start date and current tier in your Google backup, so they can come back on a new phone; that is
+controlled by your phone's backup settings, not by us. Apart from the
+weather requests that pass through our relay (described below), nothing goes from your phone to us unless you
+send us a problem report or an idea yourself.</p>
 
 <h2>Location</h2>
-<p>If you allow it, the app uses your phone's <strong>approximate location</strong> to show weather
-where you are. If you also allow location <strong>"all the time"</strong>, the app uses it while
-closed only to keep the home-screen widget current and to check for weather alerts at your location.
-Location is optional: you can deny it and choose places by searching instead, and you can change
+<p>Location is optional. You can deny it and choose places by searching instead, and you can change
 the permission anytime in Android settings.</p>
-<p>Your location is not sent to us. To get the weather, the app sends the coordinates of the place to the weather services listed below.</p>
+<ul>
+<li><strong>Approximate location only.</strong> The app asks Android for <em>approximate</em> location
+(Android's "approximate" setting, which Android describes as accurate to about 3 square kilometers).
+It does not ask for precise location.</li>
+<li><strong>While you use the app.</strong> If you allow location "while using the app", the app uses
+it to show the weather where you are when you tap My location.</li>
+<li><strong>When the app is closed (optional).</strong> If you turn on a feature that follows
+My location and choose <strong>"Allow all the time"</strong>, the app also uses your approximate location
+in the background, only to: keep a home-screen widget set to My location up to date, check for weather
+alerts and aurora alerts at your location, and write a scheduled daily forecast notification for My
+location. If you
+don't allow this, those features use the last place the app found or a place you choose.</li>
+<li><strong>Where it goes.</strong> Your location is not stored by us. To get the weather, the app sends
+the coordinates of your approximate location (or of the place you picked) to the services below.
+Requests that go through our relay are rounded to 2 decimal places (about 1 km) before they leave
+your phone. Requests sent straight to a service use the coordinates as the app has them, which for
+My location is your approximate location.</li>
+<li><strong>No guessing from your internet address.</strong> If the phone can't provide a location,
+the app says so and keeps showing the last place.</li>
+</ul>
 
 <h2>Services the app contacts</h2>
-<p>To show weather, maps and place names, the app connects directly from your phone to these
-services. Like any internet request, each one receives your device's IP address, and where noted,
-the coordinates or name of the place you're looking at. Each service handles that under its own
-privacy policy.</p>
+<p>To show weather, maps and place names, the app connects to the services below. Like any internet
+request, each service the app connects to directly receives your device's IP address and basic
+technical details (such as the type of app making the request), along with the information listed.
+Each service handles that under its own privacy policy. All connections use encrypted HTTPS.</p>
+
+<h3>Contacted directly from your phone</h3>
 <table>
 <tr><th>Service</th><th>What it's used for</th><th>What it receives</th></tr>
-<tr><td>U.S. National Weather Service (NOAA)</td><td>Forecasts, current conditions, alerts, forecast discussion, radar</td><td>Place coordinates</td></tr>
+<tr><td>U.S. National Weather Service (NOAA)</td><td>US forecasts, current conditions, alerts (including background alert checks), forecast discussion</td><td>Place coordinates</td></tr>
+<tr><td>NOAA radar map service (opengeo.ncep.noaa.gov)</td><td>US radar</td><td>The map area being viewed</td></tr>
 <tr><td>NOAA Space Weather Prediction Center</td><td>Aurora forecast and solar wind</td><td>No place information</td></tr>
-<tr><td>U.S. EPA (Envirofacts)</td><td>UV index forecast (US)</td><td>ZIP code, or city and state</td></tr>
 <tr><td>NOAA Tides and Currents (CO-OPS)</td><td>Tide predictions</td><td>The nearest tide station (chosen on your phone)</td></tr>
-<tr><td>Open-Meteo (full app)</td><td>Forecasts outside the US, place search, elevation, climate and satellite data</td><td>Place coordinates or search text</td></tr>
+<tr><td>U.S. EPA (Envirofacts)</td><td>UV index forecast (US)</td><td>The name and state of the nearest town</td></tr>
+<tr><td>Environment and Climate Change Canada (GeoMet)</td><td>Radar for places in Canada</td><td>The map area being viewed</td></tr>
 <tr><td>BigDataCloud</td><td>Turning coordinates into a town name</td><td>Place coordinates</td></tr>
 <tr><td>Amazon Web Services (Terrain Tiles)</td><td>Mountains and terrain in the weather scene</td><td>Map tile area around the place</td></tr>
-<tr><td>OpenFreeMap</td><td>Base map under the radar</td><td>Map tile area being viewed</td></tr>
+<tr><td>OpenFreeMap</td><td>Base map under radar, air quality and wind maps</td><td>Map tile area being viewed</td></tr>
 <tr><td>Nager.Date</td><td>Public holidays shown in the app</td><td>Country code</td></tr>
 <tr><td>Flagpedia / flagcdn</td><td>Country flag images</td><td>Country code</td></tr>
 <tr><td>Google Fonts</td><td>The app's typefaces</td><td>No place information</td></tr>
 </table>
 
+<h3>Contacted through Njord's relay</h3>
+<p>Some services ask apps not to call them directly, or need a key we can't put in the app. For those,
+the app talks to Njord's relay, a small program we run on <strong>Cloudflare</strong> (Cloudflare Workers).
+The relay receives your IP address (as Cloudflare does for any request) and the rounded coordinates, and
+passes the request on. The service only sees the relay, not your phone or IP address.</p>
+<table>
+<tr><th>Service</th><th>What it's used for</th><th>What it receives (from the relay)</th></tr>
+<tr><td>MET Norway</td><td>Forecasts outside the US (and days 8–10 in the US), the sun &amp; moon widget, and cloud cover for aurora alerts</td><td>Coordinates rounded to about 1 km</td></tr>
+<tr><td>Environment and Climate Change Canada (GeoMet)</td><td>Weather alerts for places in Canada, including background alert checks</td><td>Coordinates rounded to about 1 km</td></tr>
+<tr><td>ECMWF open data (European Centre for Medium-Range Weather Forecasts)</td><td>Chance of rain or snow outside the US and the Nordic countries (prepared ahead of time and stored on Cloudflare)</td><td>No place information (the relay picks your grid square itself)</td></tr>
+<tr><td>NASA POWER</td><td>Climate averages that set the ground type in the weather scene</td><td>Coordinates rounded to a 0.5° grid (about 50 km)</td></tr>
+<tr><td>U.S. EPA AirNow</td><td>Measured air quality and AQI forecast (US)</td><td>Coordinates rounded to about 1 km</td></tr>
+<tr><td>Copernicus Atmosphere Monitoring Service data</td><td>Air quality and pollen estimates and maps (prepared ahead of time and stored on Cloudflare)</td><td>No place information (the relay picks your grid square itself)</td></tr>
+<tr><td>NOAA Aviation Weather Center (aviationweather.gov)</td><td>Airport reports (METARs) for the sky in the weather scene outside the US; in Piloten also TAFs, pilot reports, AIRMETs and SIGMETs</td><td>A large area (about 2° × 2°) around the place, or airport codes</td></tr>
+<tr><td>OpenStreetMap data servers — Piloten: overpass-api.de, private.coffee, NextGIS (Estonia) and OpenStreetMap's own API</td><td>Taxiways and aprons at an airport</td><td>The airport's location (never yours)</td></tr>
+<tr><td>NOAA weather models and GOES satellite</td><td>Wind and forecast-radar maps, and cloud cover seen from space (prepared ahead of time and stored on Cloudflare)</td><td>No place information (the relay picks your grid square itself)</td></tr>
+<tr><td>NOAA Space Weather Prediction Center</td><td>Solar wind for the aurora forecast and aurora alerts</td><td>No place information</td></tr>
+<tr><td>GitHub</td><td>Service notices, and a backup copy of the prepared weather files above if Cloudflare's copy can't be read</td><td>No place information</td></tr>
+</table>
+<p class="note">What the relay keeps: the relay itself does not write logs of requests, IP addresses or
+coordinates, and Cloudflare's stored request logs (Workers Logs) are turned off for it. To avoid asking the same question over and over, it temporarily saves weather <em>answers</em> in
+Cloudflare's cache, labelled by the rounded area rather than by who asked: for example about 6 hours for a
+MET Norway forecast, 20 minutes for AirNow, and minutes for aviation weather. Airport taxiway maps from OpenStreetMap are kept longer in our own
+Cloudflare storage, so they still work when OpenStreetMap is busy; they are labelled by the airport's location,
+with nothing about who opened them.
+Cloudflare processes the requests it carries under its own
+<a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>.</p>
+<p class="note">Airport lists, runways and airport details (from the FAA and OurAirports), tide stations
+and the US place list are built into the app, so looking them up doesn't contact anyone.</p>
+
 <h2>Notifications</h2>
-<p>If you allow notifications, the app shows weather alerts for your places. Alerts are checked by
-the app itself on your phone; we don't run a notification server and don't receive a device token.</p>
+<p>If you allow notifications, the app shows weather alerts and, if you set them up, daily forecasts.
+These are prepared by the app itself on your phone; we don't run a notification server and don't receive
+a device token.</p>
+
+<h2>Problem reports and feature ideas</h2>
+<p>In Settings, "Report a problem" and "Suggest a feature" open an email in your own mail app,
+addressed to us. Nothing is sent unless you send that email yourself, and you can read and change
+everything in it first. A problem report includes what you write and details that help us find the
+cause: the app's version and tier, your phone's make, model and Android version, which weather services
+answered and when, any notice on screen, and the app's recent error messages. It includes the place
+you're looking at only if you tick that box, and then rounded to about 10 km. A feature idea includes
+what you write and only the app's version, tier and your phone model. We receive the email with your
+email address, like any email; we use it only to look into the problem or idea and reply to you, and we
+keep it only as long as we need to for that. You can ask us to delete it at any time.</p>
 
 <h2>Purchases</h2>
-<p>Any purchase in the app is handled by Google Play. We never see your card or payment details;
-Google tells the app only whether a purchase was made.</p>
+<p>Paid tiers (Sylv and Piloten) are sold through Google Play. We never see your card or payment
+details; Google Play tells the app only what is for sale to you, its price, and which Njord purchases
+your Google account has. The app checks this on your phone and doesn't send it to us. In our Google Play
+account we can see orders and refunds the way Google shows them to every developer. Google handles payment
+information under its own privacy policy.</p>
+<p>The Piloten free trial is run by Google Play: Google decides whether your account can still have it,
+and it becomes a paid yearly subscription unless you cancel before it ends. The free Sylv trial for new
+installs is run by the app on your phone and never turns into a payment.</p>
+
+<h2>What we don't do</h2>
+<ul>
+<li>No accounts or sign-in, no ads, no analytics or crash-reporting services, no tracking SDKs.</li>
+<li>We don't sell your personal information or share it for advertising, in California or anywhere else.</li>
+<li>We don't build profiles of you or keep a history of your locations.</li>
+<li>We never keep your location in any way that identifies you.</li>
+<li>We don't make automated decisions about you.</li>
+<li>We don't track you across other apps or websites, and we don't let anyone else use Njord to do that, so the
+app works the same whether or not a "Do Not Track" signal is on.</li>
+</ul>
+
+<h2>If you're in the European Economic Area, the UK or Switzerland</h2>
+<p>Longship Labs LLC is responsible for the information described here (the "controller"). You can reach
+us at the address below.</p>
+<ul>
+<li><strong>Why we may use it (legal basis).</strong>
+<ul>
+<li><em>Your phone's location:</em> your consent, given through Android's location permission. You can take it
+back at any time in Android settings; that doesn't affect what was done before.</li>
+<li><em>Places you search for or pick, and the IP address that comes with every request:</em> needed to give you
+the weather you asked for (our contract with you as a user of the app).</li>
+<li><em>Emails you send us:</em> our legitimate interest in answering you and fixing problems.</li>
+</ul></li>
+<li><strong>Do you have to give it?</strong> No. Without location, you can search for places instead; features that
+follow My location then use the last place found or a place you choose. Without an internet connection to the
+services above, the app can't show new weather.</li>
+<li><strong>Where it goes.</strong> We're in the United States, and many of the services above are in the United
+States or other countries outside yours. Cloudflare, which carries our relay, handles data for us under its
+<a href="https://www.cloudflare.com/cloudflare-customer-dpa/">data processing addendum</a>, which includes the
+European Commission's standard contractual clauses, and it is certified under the EU-U.S. Data Privacy Framework and its
+UK and Swiss versions. The services your phone contacts directly are contacted because that is how it gets the
+weather you ask for.</li>
+<li><strong>How long.</strong> We don't store your location or IP address. We keep emails only as long as we need them to
+deal with your report or idea.</li>
+<li><strong>Your rights.</strong> You can ask us for a copy of the personal information we hold about you, including
+in a form you can take elsewhere, ask us to correct or delete it, or object to or limit how we use it. In practice
+that means the emails you've sent us; we keep nothing else that identifies you. For purchase records, ask Google,
+which handles the payment. Email us and we'll answer within a month. You can also file a complaint with the data
+protection authority where you live.</li>
+</ul>
 
 <h2>Children</h2>
 <p>The app is a general weather app and isn't directed at children under 13. It doesn't knowingly
@@ -76,13 +196,19 @@ collect personal information from anyone.</p>
 
 <h2>Your choices</h2>
 <ul>
-<li>Turn location off, or limit it to "while using the app", in Android settings.</li>
+<li>Turn location off, or limit it to "while using the app", in Android settings. Background location can
+be turned off at any time without turning off the rest of the app.</li>
 <li>Turn notifications off in Android settings.</li>
-<li>Delete everything the app has stored by clearing its data in Android settings or uninstalling it.</li>
+<li>Delete everything the app has stored by clearing its data in Android settings or uninstalling it.
+Apart from any problem report or idea you've emailed us (which we delete on request), we don't keep
+personal information about you on our side, so there's nothing else to delete; you're welcome to email
+us with any question or request.</li>
 </ul>
 
 <h2>Changes</h2>
-<p>If this policy changes, we'll update this page and the date at the top.</p>
+<p>If this policy changes, we'll update this page and the date at the top. If a change affects what we do with your
+information in an important way, we'll also say so in the app or in its release notes on Google Play before it takes
+effect.</p>
 
 <h2>Contact</h2>
 <p>Longship Labs LLC, Willmar, Minnesota, USA<br>
