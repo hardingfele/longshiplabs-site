@@ -32,17 +32,19 @@ your information.</p>
 We don't sell your information or share it for advertising. To show the weather, the app sends the
 location you're looking at to the weather and map services listed below, and some of those requests
 pass through a small relay server we run. We don't keep a record of who asked for what.</p>
-<p>Your current location reaches the app already blurred by Android to about 3 km. Places you save
+<p>Your current location reaches the app already blurred by Android to an area of about 3 square kilometers
+(about 1.2 square miles). Places you save
 or pick on the map are sent to the weather services exactly as you set them, so a place pinned on
 your own street is looked up there. Requests through our relay are rounded to about 1 km.</p>
 
 <h2>What stays on your phone</h2>
 <p>Your saved places, your home place, your last "My location", your settings, recently downloaded
 weather, the app's own error log, and the date your free Sylv trial started are stored only on your device. We don't have a server that
-receives them. If Android backup is turned on for your phone, Android may include your saved places,
+stores them. To get the weather for a place, the app does send that place's coordinates to the services below. If Android backup is turned on for your phone, Android may include your saved places,
 settings, widget setups, trial start date and current tier in your Google backup, so they can come back on a new phone; that is
-controlled by your phone's backup settings, not by us. Nothing leaves your phone for us unless you
-send us a problem report or an idea yourself (see below).</p>
+controlled by your phone's backup settings, not by us. Apart from the
+weather requests that pass through our relay (described below), nothing goes from your phone to us unless you
+send us a problem report or an idea yourself.</p>
 
 <h2>Location</h2>
 <p>Location is optional. You can deny it and choose places by searching instead, and you can change
@@ -150,26 +152,42 @@ installs is run by the app on your phone and never turns into a payment.</p>
 <h2>What we don't do</h2>
 <ul>
 <li>No accounts or sign-in, no ads, no analytics or crash-reporting services, no tracking SDKs.</li>
-<li>We don't sell your personal information or share it for advertising.</li>
+<li>We don't sell your personal information or share it for advertising, in California or anywhere else.</li>
 <li>We don't build profiles of you or keep a history of your locations.</li>
-<li>Your location is never kept in any way that identifies you.</li>
+<li>We never keep your location in any way that identifies you.</li>
+<li>We don't make automated decisions about you.</li>
+<li>We don't track you across other apps or websites, and we don't let anyone else use Njord to do that, so the
+app works the same whether or not a "Do Not Track" signal is on.</li>
 </ul>
 
 <h2>If you're in the European Economic Area, the UK or Switzerland</h2>
 <p>Longship Labs LLC is responsible for the information described here (the "controller"). You can reach
 us at the address below.</p>
 <ul>
-<li><strong>Why we may use it.</strong> We use your location only with your permission, which you can take
-back at any time in Android settings. Requests to weather and map services, including your IP address, are
-needed to give you the weather you asked for. We use emails you send us because we have a legitimate
-interest in answering you and fixing problems.</li>
-<li><strong>Where it goes.</strong> We're in the United States, and many of the services above are in the
-United States or other countries outside yours, so requests from the app may be handled there.</li>
-<li><strong>Your rights.</strong> You can ask us for a copy of the personal information we hold about you,
-ask us to correct or delete it, or object to or limit how we use it. In practice that means the
-emails you've sent us; we keep nothing else that identifies you. For purchase records, ask Google, which
-handles the payment. Email us and we'll answer within a month.
-You can also complain to the data protection authority where you live.</li>
+<li><strong>Why we may use it (legal basis).</strong>
+<ul>
+<li><em>Your phone's location:</em> your consent, given through Android's location permission. You can take it
+back at any time in Android settings; that doesn't affect what was done before.</li>
+<li><em>Places you search for or pick, and the IP address that comes with every request:</em> needed to give you
+the weather you asked for (our contract with you as a user of the app).</li>
+<li><em>Emails you send us:</em> our legitimate interest in answering you and fixing problems.</li>
+</ul></li>
+<li><strong>Do you have to give it?</strong> No. Without location, you can search for places instead; features that
+follow My location then use the last place found or a place you choose. Without an internet connection to the
+services above, the app can't show new weather.</li>
+<li><strong>Where it goes.</strong> We're in the United States, and many of the services above are in the United
+States or other countries outside yours. Cloudflare, which carries our relay, handles data for us under its
+<a href="https://www.cloudflare.com/cloudflare-customer-dpa/">data processing addendum</a>, which includes the
+European Commission's standard contractual clauses, and it is certified under the EU-U.S. Data Privacy Framework and its
+UK and Swiss versions. The services your phone contacts directly are contacted because that is how it gets the
+weather you ask for.</li>
+<li><strong>How long.</strong> We don't store your location or IP address. We keep emails only as long as we need them to
+deal with your report or idea.</li>
+<li><strong>Your rights.</strong> You can ask us for a copy of the personal information we hold about you, including
+in a form you can take elsewhere, ask us to correct or delete it, or object to or limit how we use it. In practice
+that means the emails you've sent us; we keep nothing else that identifies you. For purchase records, ask Google,
+which handles the payment. Email us and we'll answer within a month. You can also complain to the data protection
+authority where you live.</li>
 </ul>
 
 <h2>Children</h2>
@@ -188,7 +206,9 @@ us with any question or request.</li>
 </ul>
 
 <h2>Changes</h2>
-<p>If this policy changes, we'll update this page and the date at the top.</p>
+<p>If this policy changes, we'll update this page and the date at the top. If a change affects what we do with your
+information in an important way, we'll also say so in the app or in its release notes on Google Play before it takes
+effect.</p>
 
 <h2>Contact</h2>
 <p>Longship Labs LLC, Willmar, Minnesota, USA<br>
